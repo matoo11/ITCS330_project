@@ -6,7 +6,6 @@ try {
 
     // Create database
     $db->exec("CREATE DATABASE IF NOT EXISTS library_management");
-    echo "Database 'library_management' created successfully.<br>";
 
     // Connect to the newly created database
     $db->exec("USE library_management");
@@ -53,7 +52,7 @@ try {
 
     // Execute the SQL
     $db->exec($sql);
-    echo "Tables created successfully.<br>";
+    
 
     // Close the connection
     $db = null;

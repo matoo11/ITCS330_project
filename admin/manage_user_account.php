@@ -175,6 +175,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_user_id'])) {
 
         .edit-button {
             background-color: #28a745;
+            color: white;
         }
 
         .edit-button:hover {
@@ -187,7 +188,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_user_id'])) {
     <nav id="sidebar">
         <h4>Admin Panel</h4>
         <ul>
-        <li><a href="/ITCS330_project/index.php">Home</a></li>
+            <li><a href="/ITCS330_project/index.php">Home</a></l>
             <li><a href="/ITCS330_project/admin/admin_dashboard.php">Admin Dashboard</a></li>
             <li><a href="/ITCS330_project/admin/add_book.php">Add Book</a></li>
             <li><a href="/ITCS330_project/admin/manage_books.php">Manage Books</a></li>

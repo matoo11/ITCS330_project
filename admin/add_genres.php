@@ -22,20 +22,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($errors)) {
         try {
-            // Insert the genre into the database
-            $stmt = $db->prepare("INSERT INTO Genres (name) VALUES (:name)");
-            $stmt->bindParam(':name', $genre_name);
+            // Check if the genre already exists
+            $check_stmt = $db->prepare("SELECT COUNT(*) FROM Genres WHERE name = :name");
+            $check_stmt->bindParam(':name', $genre_name);
+            $check_stmt->execute();
+            $genre_exists = $check_stmt->fetchColumn();
 
-            if ($stmt->execute()) {
-                $success = "Genre added successfully!";
+            if ($genre_exists) {
+                $errors[] = "The genre '$genre_name' already exists.";
             } else {
-                $errors[] = "An error occurred while adding the genre.";
+                // Insert the genre into the database
+                $stmt = $db->prepare("INSERT INTO Genres (name) VALUES (:name)");
+                $stmt->bindParam(':name', $genre_name);
+
+                if ($stmt->execute()) {
+                    $success = "Genre added successfully!";
+                } else {
+                    $errors[] = "An error occurred while adding the genre.";
+                }
             }
         } catch (PDOException $ex) {
             $errors[] = "Database error: " . $ex->getMessage();
         }
     }
 }
+
 ?>
 
 <!DOCTYPE html>
@@ -53,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         /* Sidebar */
         #sidebar {
-            width: 250px;
+            width: 220px;
             background-color: #343a40;
             color: white;
             padding: 20px;
@@ -149,7 +160,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <nav id="sidebar">
         <h4>Admin Panel</h4>
         <ul>
-            <li><a href="/ITCS330_project/users/index.php">Home</a></li>
+            <li><a href="/ITCS330_project/index.php">Home</a></li>
             <li><a href="/ITCS330_project/admin/admin_dashboard.php">Admin Dashboard</a></li>
             <li><a href="/ITCS330_project/admin/add_book.php">Add Book</a></li>
             <li><a href="/ITCS330_project/admin/manage_books.php">Manage Books</a></li>

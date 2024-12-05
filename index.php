@@ -1,4 +1,5 @@
 <?php
+require_once 'database/create_database.php';
 session_start();
 ?>
 <!DOCTYPE html>

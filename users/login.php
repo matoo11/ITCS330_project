@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['name'] = $user['name'];
 
                 // Log the login activity
-                $ip_address = getenv('REMOTE_ADDR'); // Get the user's IP address
+                $ip_address = $_SERVER['REMOTE_ADDR']; // Get the user's IP address
                 $login_stmt = $db->prepare(
                     "INSERT INTO Login_History (user_id, login_time, ip_address) VALUES (:user_id, NOW(), :ip_address)"
                 );
@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 // Redirect based on role
                 if ($user['role'] === 'admin') {
-                    header("Location: /ITCS330_project/admin/admin_dashboard.php");
+                    header("Location: /ITCS330_project/admin_dashboard.php");
                 } else {
                     header("Location: /ITCS330_project/index.php");
                 }
